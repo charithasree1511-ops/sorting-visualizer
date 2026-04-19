@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sort Complexity Analyzer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/style.css"/>
+</head>
+<body>
+
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+
+  <div class="container">
+
+    <header>
+      <div class="badge">Algorithm Analyzer</div>
+      <h1>Sort Complexity<br/><span>Visualizer</span></h1>
+      <p class="subtitle">// Bubble Sort &nbsp;vs&nbsp; Merge Sort — Live Analysis</p>
+    </header>
+
+    <div class="input-card">
+      <label class="input-label">Enter your sequence</label>
+      <div class="input-row">
+        <textarea id="numInput" rows="2"
+          placeholder="e.g. 64 25 12 22 11  or  64, 25, 12, 22, 11"></textarea>
+        <button class="btn" onclick="analyze()">▶ Analyze</button>
+      </div>
+      <p class="hint">// Separate numbers with spaces or commas · Max 500 numbers</p>
+      <p class="error-msg" id="errMsg"></p>
+    </div>
+
+    <div class="loader" id="loader">
+      <div class="spinner"></div>
+      <p style="font-family:'Space Mono',monospace;font-size:13px;color:var(--muted)">
+        Running algorithms…
+      </p>
+    </div>
+
+    <div id="results" style="display:none;">
+
+      <div class="result-header">
+        <h2>Results</h2>
+        <span class="n-badge" id="nBadge"></span>
+      </div>
+
+      <div class="sorted-label">Sorted Output</div>
+      <div class="sorted-output" id="sortedOut"></div>
+
+      <div class="algo-grid">
+        <div class="algo-card bubble animate-in" style="animation-delay:.05s">
+          <div class="algo-name">Bubble Sort</div>
+          <div class="algo-tag">// Iterative, in-place comparison sort</div>
+          <div class="stat-row"><span class="stat-key">Comparisons</span><span class="stat-val" id="bComp">—</span></div>
+          <div class="stat-row"><span class="stat-key">Swaps</span>       <span class="stat-val" id="bSwap">—</span></div>
+          <div class="stat-row"><span class="stat-key">Time elapsed</span><span class="stat-val" id="bTime">—</span></div>
+        </div>
+
+        <div class="algo-card merge animate-in" style="animation-delay:.1s">
+          <div class="algo-name">Merge Sort</div>
+          <div class="algo-tag">// Divide &amp; conquer, stable recursive sort</div>
+          <div class="stat-row"><span class="stat-key">Comparisons</span> <span class="stat-val" id="mComp">—</span></div>
+          <div class="stat-row"><span class="stat-key">Merge steps</span> <span class="stat-val" id="mMerge">—</span></div>
+          <div class="stat-row"><span class="stat-key">Time elapsed</span><span class="stat-val" id="mTime">—</span></div>
+        </div>
+      </div>
+
+      <div class="bar-section animate-in" style="animation-delay:.15s">
+        <p class="section-title">Comparison Count</p>
+        <div class="bar-row">
+          <span class="bar-label">Bubble Sort</span>
+          <div class="bar-track">
+            <div class="bar-fill bubble" id="barBubble" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Merge Sort</span>
+          <div class="bar-track">
+            <div class="bar-fill merge" id="barMerge" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="complexity-section animate-in" style="animation-delay:.2s">
+        <p class="section-title">
+          Theoretical Time Complexity (n = <span id="nVal">?</span>)
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Best Case</th>
+              <th>Average Case</th>
+              <th>Worst Case</th>
+              <th>Space</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="algo-bubble">Bubble Sort</td>
+              <td id="bbest">—</td>
+              <td id="bavg">—</td>
+              <td id="bworst">—</td>
+              <td>O(1)</td>
+            </tr>
+            <tr>
+              <td class="algo-merge">Merge Sort</td>
+              <td id="mbest">—</td>
+              <td id="mavg">—</td>
+              <td id="mworst">—</td>
+              <td>O(n)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="winner-banner animate-in" style="animation-delay:.25s">
+        <span class="trophy">🏆</span>
+        <div class="winner-text">
+          <h3 id="winnerTitle">—</h3>
+          <p  id="winnerDesc">—</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../static/script.js"></script>
+
+</body>
+</html>
